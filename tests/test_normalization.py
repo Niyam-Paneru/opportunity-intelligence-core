@@ -28,6 +28,16 @@ class NormalizationTests(unittest.TestCase):
             "https://example.com/request/1",
         )
 
+    def test_ipv6_host_stays_bracketed_and_can_be_normalized_again(self):
+        for port, expected_port in [("", ""), (":443", ""), (":8443", ":8443")]:
+            with self.subTest(port=port):
+                expected = f"https://[2001:db8::1]{expected_port}/request/1?id=42"
+                actual = canonical_url(
+                    f"https://[2001:DB8::1]{port}/request/1/?id=42&utm_source=demo"
+                )
+                self.assertEqual(actual, expected)
+                self.assertEqual(canonical_url(actual), expected)
+
     def test_relative_source_url_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "invalid_source_url"):
             canonical_url("/request/1")

@@ -33,6 +33,9 @@ def canonical_url(url: str) -> str:
         raise ValueError("credentials_not_allowed_in_source_url")
 
     host = parts.hostname.lower()
+    # urlsplit().hostname omits the brackets required around IPv6 URL hosts.
+    if ":" in host:
+        host = f"[{host}]"
     if parts.port is not None:
         default_port = (scheme == "http" and parts.port == 80) or (
             scheme == "https" and parts.port == 443
