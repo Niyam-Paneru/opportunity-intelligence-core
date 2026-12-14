@@ -23,3 +23,11 @@ The system bypasses review. Response: proof plans end with human review before c
 
 ## Weak evidence gets a polished pitch
 There is little proof value. Response: research/deprioritize rather than manufacture confidence.
+
+## Different jobs share one page
+
+An ASCII-only filter used to erase entire titles in Nepali and Chinese. Two listings on the same page then shared an empty title. The comparison now normalizes width and case and keeps Unicode letters, numbers and combining marks.
+
+## IPv6 addresses lose their brackets
+
+The URL parser strips the brackets around IPv6 hosts. The canonical URL puts them back and keeps nondefault ports so a second pass reads the same address.
